@@ -12,7 +12,16 @@ export default function Experience() {
             <p>{j.period}</p>
           </div>
           <div>
-            {j.ai && <p className="job-ai">{j.ai}</p>}
+            {j.ai?.length > 0 && (
+              <div className="job-ai">
+                <h4>Gen AI work</h4>
+                <ul>
+                  {j.ai.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <ul>
               {j.points.map((t) => (
                 <li key={t}>{t}</li>

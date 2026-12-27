@@ -3,7 +3,7 @@
   color-scheme: light;
   --bg: #ffffff;
   --ink: #0f2740;
-  --soft: #47607a;
+  --soft: #3d546c;
   --line: #cfe0ef;
   --tint: #eff7fe;        /* quiet panels */
   --sky: #d8ecfc;         /* light blue sections */
@@ -93,6 +93,8 @@ button { cursor: pointer; }
 .hero-copy { display: grid; gap: 22px; }
 .hero h1 { font-size: clamp(3rem, 6.4vw, 5.6rem); font-weight: 780; line-height: 0.98;
   letter-spacing: -0.045em; }
+.job-title { font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 650; letter-spacing: -0.02em;
+  line-height: 1.25; }
 .role { text-wrap: balance; font-size: clamp(1.3rem, 2.1vw, 1.75rem); font-weight: 650;
   letter-spacing: -0.02em; line-height: 1.25; color: var(--link); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
@@ -182,7 +184,7 @@ button { cursor: pointer; }
 
 /* ---------- About ---------- */
 .about { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 40px 72px; padding-block: clamp(64px, 8vw, 110px); }
+  gap: 40px 72px; padding-block: clamp(56px, 6vw, 88px); }
 .about h2 { margin-bottom: 22px; }
 .about > div > p { font-size: clamp(1.2rem, 1.9vw, 1.5rem); line-height: 1.5;
   text-wrap: pretty; }
@@ -197,7 +199,7 @@ button { cursor: pointer; }
 .about h3 { font-size: 1.25rem; } .about li p { color: var(--soft); margin-top: 6px; }
 
 /* ---------- Projects ---------- */
-.work { background: var(--tint); padding-block: clamp(64px, 8vw, 110px); }
+.work { background: var(--tint); padding-block: clamp(56px, 6vw, 88px); }
 .work > .wrap:first-child .lead { margin-top: 14px; }
 .project { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   gap: 32px 56px; padding: clamp(20px, 3.6vw, 48px); margin-top: 24px; }
@@ -275,7 +277,7 @@ button { cursor: pointer; }
 @keyframes show { from { opacity: 0; } }
 
 /* ---------- Skills ---------- */
-.band { padding-block: clamp(64px, 8vw, 110px) 0; }
+.band { padding-block: clamp(56px, 6vw, 88px) 0; }
 .band h2 { max-width: 16em; }
 .ai { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
   margin-top: 36px; }
@@ -290,15 +292,17 @@ button { cursor: pointer; }
 
 /* ---------- Experience ---------- */
 .jobs { max-width: none; background: var(--tint);
-  padding: clamp(64px, 8vw, 110px) max(clamp(20px, 4vw, 48px),
+  padding: clamp(56px, 6vw, 88px) max(clamp(20px, 4vw, 48px),
   calc((100vw - 1288px) / 2 + 48px)); }
 .jobs h2 { margin-bottom: 36px; }
 .jobs article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: 16px 56px; margin-top: 20px; padding: clamp(20px, 3vw, 36px); }
 .jobs h3 { font-size: 1.4rem; margin-bottom: 8px; } .jobs article > div:first-child p {
   color: var(--soft); }
-.job-ai { background: var(--tint); font-size: 1.12rem; font-weight: 550; padding: 20px 24px;
-  border-radius: 6px; margin-bottom: 20px; }
+.job-ai { background: var(--tint); padding: 18px 22px 10px; border-radius: 8px;
+  margin-bottom: 20px; }
+.job-ai h4 { font-size: 1.05rem; margin-bottom: 12px; color: var(--link); }
+.jobs .job-ai li { color: var(--ink); }
 
 /* ---------- Certification and education ---------- */
 .creds { background: var(--sky); }
@@ -309,25 +313,31 @@ button { cursor: pointer; }
   padding: 14px 0; border-top: 1px solid var(--sky-line); }
 
 /* ---------- Contact ---------- */
-.contact { padding-block: clamp(72px, 9vw, 130px) 40px; }
-.contact h2 { font-size: clamp(2.2rem, 5vw, 4rem); max-width: 14em; } .contact .lead {
-  margin-top: 18px; }
-.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px;
-  margin: 36px 0 44px; }
-.mail a { font-size: clamp(1.35rem, 3.4vw, 2.3rem); font-weight: 650; letter-spacing: -0.02em;
-  color: var(--ink); text-decoration-thickness: 3px; text-underline-offset: 6px;
-  text-decoration-color: var(--mark); }
-.contact ul { display: flex; flex-wrap: wrap; gap: 4px 28px; padding-top: 18px;
-  border-top: 1px solid var(--line); }
-.contact li a { display: inline-block; padding: 8px 0; font-weight: 600; }
-  .contact li:last-child { margin-left: auto; }
-.contact .fine { color: var(--soft); margin-top: 14px; }
+.contact { padding-block: clamp(56px, 6vw, 88px) 28px; }
+.contact-main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 40px 72px; align-items: center; }
+.contact h2 { font-size: clamp(2.1rem, 4.2vw, 3.4rem); max-width: 14em; }
+.contact .lead { margin-top: 18px; }
+.contact .actions { margin-top: 28px; }
+.contact-card { padding: 10px 28px; }
+.contact-card div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px;
+  align-items: center; min-height: 60px; padding-block: 8px; }
+.contact-card div + div { border-top: 1px solid var(--line); }
+.contact-card dt { color: var(--soft); }
+.contact-card dd { display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-weight: 600; overflow-wrap: anywhere; }
+.contact-card .icon-btn { flex: none; margin-right: -12px; color: var(--link); }
+.contact-end { display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 4px 28px; margin-top: clamp(40px, 5vw, 64px);
+  padding-top: 16px; border-top: 1px solid var(--line); color: var(--soft); }
+.contact-end a { padding: 8px 0; font-weight: 600; }
 
 /* ---------- Tablets and phones ---------- */
 @media (max-width: 980px) {
-  .hero .wrap { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .hero .wrap, .contact-main { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .portrait { width: min(70%, 320px); }
   .rest dl, .ai { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ai div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 @media (max-width: 760px) {
   body { font-size: 16px; }
@@ -339,8 +349,9 @@ button { cursor: pointer; }
   .project { gap: 20px; } .project-text, .project-side { display: contents; }
   .scene, .shot { order: 1; } .project-text .points { order: 2; } .project-side .points {
     order: 3; }
-  .contact { padding-bottom: 96px; }
-  .contact li:last-child { margin-left: 0; }
+  .contact { padding-bottom: 96px; } .contact-card { padding: 6px 20px; }
+  .contact-card div { grid-template-columns: 62px minmax(0, 1fr); gap: 10px;
+    font-size: 0.94rem; } .contact-card dd { gap: 2px; }
 }
 @media (max-width: 560px) {
   .chat-window { inset: 0; width: 100%; height: 100dvh; border: 0; border-radius: 0; }

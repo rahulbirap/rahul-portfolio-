@@ -1,61 +1,95 @@
 import { useState } from 'react';
-import { Check, Copy } from 'lucide-react';
+import { Check, Copy, Download, Mail } from 'lucide-react';
 import { profile } from '../data/portfolioData';
+
+
+const shortUrl = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
-  const copy = async () => {
+
+  const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(profile.email);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      /* the address is on screen to copy by hand */
+      // Copying is blocked in this browser. The address is still on the page to select.
     }
   };
+
   return (
-    <footer id="contact" className="contact">
-      <div className="wrap">
-        <h2>{profile.contactHeadline}</h2>
-        <p className="lead">{profile.contactText}</p>
-        <div className="mail">
-          <a href={`mailto:${profile.email}`}>{profile.email}</a>
-          <button className="btn line" onClick={copy}>
-            {copied ? <Check size={17} /> : <Copy size={17} />}
-            {copied ? 'Email copied' : 'Copy email'}
-          </button>
-        </div>
-        <ul>
-          <li>
-            <a href={`tel:${profile.phone.replace(/[^+\d]/g, '')}`}>{profile.phone}</a>
-          </li>
-          {profile.linkedin && (
-            <li>
-              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-                LinkedIn
-              </a>
-            </li>
-          )}
-          {profile.github && (
-            <li>
-              <a href={profile.github} target="_blank" rel="noopener noreferrer">
-                GitHub
-              </a>
-            </li>
-          )}
-          <li>
-            <a href={profile.resumeUrl} download>
+    <section id="contact" className="wrap contact">
+      <div className="contact-main">
+        <div>
+          <h2>{profile.contactHeadline}</h2>
+          <p className="lead">{profile.contactText}</p>
+          <div className="actions">
+            <a className="btn" href={`mailto:${profile.email}`}>
+              <Mail size={17} />
+              Email me
+            </a>
+            <a className="btn line" href={profile.resumeUrl} download>
+              <Download size={17} />
               Download resume
             </a>
-          </li>
-          <li>
-            <a href="#top">Back to top</a>
-          </li>
-        </ul>
-        <p className="fine">
-          {profile.fullName}, {profile.location}
-        </p>
+          </div>
+        </div>
+        <dl className="card contact-card">
+          <div>
+            <dt>Email</dt>
+            <dd>
+              <a href={`mailto:${profile.email}`}>{profile.email}</a>
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={copyEmail}
+                aria-label="Copy email address"
+                title="Copy email address"
+              >
+                {copied ? <Check size={18} /> : <Copy size={18} />}
+              </button>
+              <span className="sr" role="status">
+                {copied ? 'Email address copied' : ''}
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt>Phone</dt>
+            <dd>
+              <a href={`tel:${profile.phone.replace(/[^+\d]/g, '')}`}>{profile.phone}</a>
+            </dd>
+          </div>
+          {profile.linkedin && (
+            <div>
+              <dt>LinkedIn</dt>
+              <dd>
+                <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                  {shortUrl(profile.linkedin)}
+                </a>
+              </dd>
+            </div>
+          )}
+          {profile.github && (
+            <div>
+              <dt>GitHub</dt>
+              <dd>
+                <a href={profile.github} target="_blank" rel="noopener noreferrer">
+                  {shortUrl(profile.github)}
+                </a>
+              </dd>
+            </div>
+          )}
+          <div>
+            <dt>Location</dt>
+            <dd>{profile.location}</dd>
+          </div>
+        </dl>
       </div>
-    </footer>
+      <div className="contact-end">
+        <p>{profile.fullName}</p>
+        <a href="#top">Back to top</a>
+      </div>
+    </section>
   );
 }

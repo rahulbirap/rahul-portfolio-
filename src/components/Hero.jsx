@@ -12,6 +12,7 @@ export default function Hero() {
       <div className="wrap">
         <div className="hero-copy">
           <h1>{profile.name}</h1>
+          <p className="job-title">{profile.role}</p>
           <TypedLine items={profile.builds} />
           <p className="lead">{profile.intro}</p>
           <ul className="status">

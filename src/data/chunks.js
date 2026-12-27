@@ -31,6 +31,13 @@ add(
   'who about yourself introduce summary background years experience role looking job'
 );
 
+add(
+  'Gen AI experience',
+  profile.genAiExperience,
+  '#experience',
+  'how much many long years year experience genai gen ai llm generative artificial intelligence'
+);
+
 projects.forEach((p) => {
   add(p.title, p.summary, '#' + p.id, `project ${p.terms || ''} ${(p.tech || []).join(' ')}`);
   [...(p.built || []), ...(p.decisions || [])].forEach((b) =>
@@ -40,10 +47,9 @@ projects.forEach((p) => {
 
 add(
   'LLMs I have used',
-  `Large language models: ${aiSkills
-    .slice(1, 5)
-    .map((s) => s.name)
-    .join(', ')} (Llama 3.2 with Ollama).`,
+  'I have worked with the OpenAI, Anthropic Claude and Google Gemini APIs, and with local ' +
+    'models (Llama 3.2 with Ollama). ' +
+    `I also hold the ${certification.name} certification.`,
   '#skills',
   'llm model models gpt chatgpt openai gemini claude anthropic llama provider'
 );
@@ -85,10 +91,10 @@ experience.forEach((j) => {
     '#experience',
     'company companies employer career job worked history experience'
   );
-  if (j.ai)
+  if (j.ai?.length)
     add(
       'AI work at Occams',
-      j.ai,
+      j.ai.join(' '),
       '#experience',
       'ai llm work production job used genai professional'
     );

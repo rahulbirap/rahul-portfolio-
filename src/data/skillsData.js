@@ -4,9 +4,9 @@ export const aiSkills = [
     name: 'Retrieval-augmented generation (RAG)',
     use: 'Built end to end in the PDF assistant, from upload to cited answer.'
   },
-  { name: 'OpenAI', use: 'Hands-on with the OpenAI API for LLM features.' },
+  { name: 'OpenAI', use: 'OpenAI API with Structured Outputs, GPT-4o and the Agents SDK, in work at Occams.' },
   { name: 'Google Gemini', use: 'Hands-on with the Gemini API for LLM features.' },
-  { name: 'Anthropic Claude', use: 'Claude Certified Architect – Foundations, 2026.' },
+  { name: 'Anthropic Claude', use: 'Hands-on with the Claude API. Claude Certified Architect – Foundations, 2026.' },
   { name: 'Local LLMs', use: 'Llama 3.2 served through Ollama, with no cloud dependency.' },
   {
     name: 'Embeddings and vector search',
@@ -14,12 +14,15 @@ export const aiSkills = [
   },
   {
     name: 'Document AI',
-    use: 'Classification and data extraction built into Laravel batches at Occams.'
+    use: 'Classification and data extraction integrated into a Laravel platform at Occams.'
   },
-  { name: 'Prompt engineering', use: 'Grounded prompts that answer from retrieved text.' },
   {
-    name: 'LLM integration',
-    use: 'Model calls behind REST APIs and queues, with answers streamed to the page.'
+    name: 'LLM integration and prompting',
+    use: 'AI services connected to Laravel and FastAPI, with grounded prompts and streamed answers.'
+  },
+  {
+    name: 'AI agents and MCP',
+    use: 'Contributed to agent-written CFO and R&D reports and an MCP server at Occams.'
   }
 ];
 
@@ -27,22 +30,17 @@ export const aiSkills = [
 export const aiKeywords = [
   'Generative AI',
   'Large language models (LLMs)',
-  'AI integration',
-  'Conversational AI',
-  'AI chatbots',
+  'LangChain',
+  'Prompt engineering',
   'Semantic search',
-  'Vector databases',
-  'Knowledge retrieval',
-  'Structured data extraction',
-  'Intelligent document processing',
-  'Token streaming',
-  'AI-powered SaaS'
+  'Structured outputs',
+  'Model Context Protocol (MCP)'
 ];
 
 export const skillGroups = [
   {
     title: 'Python and APIs',
-    items: ['Python', 'FastAPI', 'REST API design', 'Server-Sent Events', 'pypdf']
+    items: ['Python', 'FastAPI', 'Pydantic', 'pandas', 'REST API design', 'Server-Sent Events', 'pypdf']
   },
   {
     title: 'Backend',
