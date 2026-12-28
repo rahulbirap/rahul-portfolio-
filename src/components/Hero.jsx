@@ -30,7 +30,7 @@ export default function Hero() {
             </a>
           </div>
           <p className="links">
-            <a href={`mailto:${profile.email}`}>Email</a>
+            {/* <a href={`mailto:${profile.email}`}>Email</a> */}
             {profile.linkedin && (
               <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
                 LinkedIn
